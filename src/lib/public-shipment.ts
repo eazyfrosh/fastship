@@ -1,0 +1,1 @@
+export function toPublicShipment<T extends Record<string,unknown>>(shipment:T){const safe={...shipment};for(const key of ["senderName","senderEmail","senderPhone","senderAddress","receiverName","receiverEmail","receiverPhone","receiverAddress"])delete safe[key];return safe;}

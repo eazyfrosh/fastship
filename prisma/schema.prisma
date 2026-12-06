@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+}
+
+enum ShipmentStatus {
+  CREATED
+  RECEIVED
+  PROCESSING
+  IN_TRANSIT
+  AT_SORTING_FACILITY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  DELIVERY_ATTEMPT_FAILED
+  ON_HOLD
+  RETURNED_TO_SENDER
+  DRAFT
+}
+
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  role Role @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events TrackingEvent[] @relation("EventCreator")
+  auditLogs AuditLog[]
+}
+
+model Shipment {
+  id String @id @default(cuid())
+  trackingNumber String @unique
+  waybillNumber String? @unique
+  manifestNumber String?
+  senderName String
+  senderEmail String
+  senderPhone String
+  senderAddress String
+  receiverName String
+  receiverEmail String
+  receiverPhone String
+  receiverAddress String
+  origin String
+  destination String
+  description String
+  category String
+  weight Decimal @db.Decimal(10, 2)
+  shippingMethod String
+  currentStatus ShipmentStatus @default(CREATED)
+  estimatedDelivery DateTime?
+  actualDelivery DateTime?
+  isDemo Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  events TrackingEvent[]
+  proofOfDelivery ProofOfDelivery?
+  auditLogs AuditLog[]
+  @@index([manifestNumber])
+  @@index([receiverPhone])
+  @@index([currentStatus, createdAt])
+}
+
+model TrackingEvent {
+  id String @id @default(cuid())
+  shipmentId String
+  status ShipmentStatus
+  location String
+  description String
+  eventTime DateTime
+  createdBy String
+  createdAt DateTime @default(now())
+  shipment Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  creator User @relation("EventCreator", fields: [createdBy], references: [id])
+  @@index([shipmentId, eventTime])
+}
+
+model ProofOfDelivery {
+  id String @id @default(cuid())
+  shipmentId String @unique
+  fileUrl String
+  mimeType String
+  deliveredAt DateTime
+  notes String?
+  approvedForPublicDisplay Boolean @default(false)
+  createdAt DateTime @default(now())
+  shipment Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id String @id @default(cuid())
+  userId String
+  shipmentId String?
+  action String
+  details Json
+  createdAt DateTime @default(now())
+  user User @relation(fields: [userId], references: [id])
+  shipment Shipment? @relation(fields: [shipmentId], references: [id], onDelete: SetNull)
+  @@index([shipmentId, createdAt])
+}
+
+model MobileLookupOtp {
+  id String @id @default(cuid())
+  phone String
+  codeHash String
+  expiresAt DateTime
+  attempts Int @default(0)
+  consumedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([phone, createdAt])
+}
+
+model AppSetting {
+  key String @id
+  value String
+  updatedAt DateTime @updatedAt
+}

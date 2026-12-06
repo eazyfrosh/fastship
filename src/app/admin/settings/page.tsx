@@ -1,0 +1,1 @@
+import {SettingsForm} from "@/components/settings-form";export default function Page(){return <><span className="eyebrow">Configuration</span><h1>Application settings</h1><p className="muted">Operational values are stored in the database. Public build-time branding also reads the documented environment variables.</p><SettingsForm/></>}

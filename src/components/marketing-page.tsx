@@ -1,0 +1,2 @@
+import { PublicFooter, PublicHeader } from "@/components/public-shell";
+export function MarketingPage({eyebrow,title,intro,children}:{eyebrow:string;title:string;intro:string;children:React.ReactNode}){return <><PublicHeader/><main><section className="page-hero"><div className="container"><span className="eyebrow" style={{color:"#ff7b80"}}>{eyebrow}</span><h1>{title}</h1><p style={{maxWidth:680,color:"#cbd5e1",lineHeight:1.7}}>{intro}</p></div></section><section className="section"><div className="container">{children}</div></section></main><PublicFooter/></>}

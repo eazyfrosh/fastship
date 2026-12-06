@@ -1,0 +1,4 @@
+import { TrackingSearch } from "@/components/tracking-search";
+import { MobileLookup } from "@/components/mobile-lookup";
+import { PublicFooter, PublicHeader } from "@/components/public-shell";
+export default async function TrackPage({searchParams}:{searchParams:Promise<{tracking?:string}>}){const {tracking=""}=await searchParams;return <><PublicHeader/><main><section className="page-hero"><div className="container" style={{textAlign:"center"}}><span className="eyebrow" style={{color:"#ff7b80"}}>Live from our records</span><h1>Track Your Shipment</h1><p style={{maxWidth:720,margin:"0 auto",color:"#cfdae5",lineHeight:1.7}}>Enter your tracking number, waybill number, manifest number, or registered mobile number to get updates on your shipment.</p></div></section><section className="section" style={{background:"#f5f7fa",minHeight:600}}><div className="container"><TrackingSearch initial={tracking}/><MobileLookup/></div></section></main><PublicFooter/></>}

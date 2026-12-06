@@ -1,0 +1,1 @@
+import {ShipmentForm} from "@/components/shipment-form";export default function Page(){return <><span className="eyebrow">Operations</span><h1>Create new shipment</h1><p className="muted">Create the shipment record and its initial public tracking event.</p><ShipmentForm/></>}

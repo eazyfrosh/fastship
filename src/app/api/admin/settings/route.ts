@@ -1,0 +1,3 @@
+import {NextRequest,NextResponse} from "next/server";import {db} from "@/lib/db";import {requireAdmin} from "@/lib/api";import {z} from "zod";
+export async function GET(){const auth=await requireAdmin();if(auth.error)return auth.error;return NextResponse.json({settings:await db.appSetting.findMany()});}
+export async function PUT(req:NextRequest){const auth=await requireAdmin();if(auth.error)return auth.error;const parsed=z.record(z.string().regex(/^[A-Z_]+$/),z.string().max(200)).safeParse(await req.json());if(!parsed.success)return NextResponse.json({error:"Invalid settings"},{status:400});await db.$transaction(Object.entries(parsed.data).map(([key,value])=>db.appSetting.upsert({where:{key},create:{key,value},update:{value}})));return NextResponse.json({ok:true});}

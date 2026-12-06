@@ -1,0 +1,3 @@
+import { MarketingPage } from "@/components/marketing-page";
+const items=["Express delivery","Domestic shipping","E-commerce logistics","Last-mile delivery","Corporate logistics","Warehousing"];
+export default function Services(){return <MarketingPage eyebrow="What we do" title="Services designed around momentum" intro="From urgent documents to recurring business dispatch, FastShip keeps every delivery visible."><div className="services-grid">{items.map((x,i)=><article className="card service-card" key={x}><span className="eyebrow">0{i+1}</span><h2>{x}</h2><p className="muted">Flexible handling, clear status milestones, and a traceable operational record from origin to destination.</p></article>)}</div></MarketingPage>}

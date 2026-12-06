@@ -1,0 +1,1 @@
+import {ShipmentTable} from "@/components/shipment-table";export default function Page(){return <><span className="eyebrow">Operations</span><h1>Manage shipments</h1><p className="muted">Search, filter, open, edit, copy, and remove shipment records.</p><ShipmentTable/></>}
