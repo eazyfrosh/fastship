@@ -30,9 +30,18 @@ A full-stack shipment tracking and administration platform built with Next.js Ap
 
 Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build`. Database-dependent integration checks additionally require a migrated and seeded PostgreSQL service.
 
-## Production deployment
+## Deploying on Vercel
 
-Deploy to a Node-compatible host with managed PostgreSQL. Set the same environment variables in the host, run `npm run db:deploy` during release, and run `npm run db:seed` only when you intentionally want the labeled demo record.
+1. Import `https://github.com/eazyfrosh/fastship` in Vercel. The repository pins Node.js 26 and includes its Vercel build configuration.
+2. Add a managed PostgreSQL database and copy its connection string into `DATABASE_URL` for Production, Preview, and Development.
+3. Add `NEXTAUTH_SECRET` using a long random value. Set `NEXTAUTH_URL` to the production deployment URL or custom domain.
+4. Add the remaining values from `.env.example`. `SMS_API_URL` and `SMS_API_KEY` are optional unless mobile OTP lookup is enabled.
+5. Deploy. Vercel runs `npm install`, generates the Prisma client, and then builds Next.js.
+6. Apply the database schema once with `npm run db:deploy` while connected to the production database. Run `npm run db:seed` only if the labeled demo administrator and shipment are wanted.
+
+The public marketing pages deploy without a database connection, but tracking, authentication, and administration require `DATABASE_URL` and an initialized schema.
+
+For another Node-compatible host, set the same environment variables and run `npm run db:deploy` during release.
 
 The built-in proof store writes outside the public directory and serves only approved records through a guarded route. For horizontally scaled production, replace the file write in `src/app/api/admin/shipments/[id]/proof/route.ts` with private S3/R2/Blob storage while retaining MIME/size checks and the database approval flag.
 
