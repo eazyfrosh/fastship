@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   Building2,
   CircleCheckBig,
   Globe2,
@@ -22,34 +21,34 @@ import { PublicFooter, PublicHeader } from "@/components/public-shell";
 
 const trustBadges = [
   [ShoppingBag, "Retail"],
-  [Building2, "Manufacturing"],
+  [Building2, "Enterprise"],
   [HeartHandshake, "Healthcare"],
-  [Store, "Commerce"],
-  [Globe2, "Exporters"],
-  [UsersRound, "Growing teams"],
+  [Store, "E-commerce"],
+  [Globe2, "Cross-border"],
+  [UsersRound, "Private clients"],
 ] as const;
 
 const audiences = [
   {
     icon: ShoppingBag,
-    title: "E-commerce",
-    copy: "Fast, trackable delivery experiences that help online stores keep customers informed from checkout to doorstep.",
+    title: "Modern commerce",
+    copy: "Refined, trackable delivery experiences that keep customers informed from checkout to doorstep.",
   },
   {
     icon: UsersRound,
-    title: "Social sellers",
-    copy: "A flexible delivery network for creators and merchants selling through Instagram, WhatsApp, and online storefronts.",
+    title: "Growing brands",
+    copy: "A flexible United States delivery network for merchants moving from first orders to repeatable fulfillment.",
   },
   {
     icon: Building2,
-    title: "Corporate",
-    copy: "Structured logistics support for recurring dispatches, document movement, inventory transfers, and business deliveries.",
+    title: "Enterprise",
+    copy: "Structured logistics support for recurring dispatches, document movement, inventory transfers, and executive deliveries.",
   },
 ] as const;
 
 const faqs = [
-  ["How do I send a package with FastShip?", "Choose Ship Now or contact our team with your pickup point, destination, parcel type, and preferred delivery speed."],
-  ["Which locations does FastShip cover?", "FastShip is designed for nationwide delivery, with international forwarding options presented after route confirmation."],
+  ["How do I send a package with FastShip?", "Request a consultation with your United States pickup point, destination, parcel profile, and preferred delivery window."],
+  ["Which locations does FastShip cover?", "FastShip is configured for United States routes, with cross-border forwarding options presented after route confirmation."],
   ["How can I track my shipment?", "Enter your tracking, waybill, or manifest number in the tracking form. Registered mobile lookups are protected with OTP verification."],
   ["How long does delivery take?", "Timing depends on the route and service selected. Your shipment record shows its expected delivery date and each movement milestone."],
   ["Can businesses arrange recurring deliveries?", "Yes. Our business workflow supports planned pickups, repeat delivery routes, and clear operational visibility."],
@@ -64,20 +63,20 @@ export function HomeRedesign() {
         <section className="home-hero">
           <div className="container home-hero-grid">
             <div className="home-hero-copy">
-              <span className="home-kicker">A connected delivery network</span>
+              <span className="home-kicker">United States logistics, redefined</span>
               <h1>
-                Delivering the future of logistics with <em>speed and precision</em>
+                Precision in motion. <em>Excellence at every mile.</em>
               </h1>
               <p>
-                Modern delivery solutions for people, growing businesses, and
-                corporate teams—backed by transparent tracking from pickup to handoff.
+                A considered logistics experience for private clients, growing brands,
+                and enterprise teams—guided by transparent tracking from collection to final handoff.
               </p>
               <div className="home-hero-actions">
-                <Link href="/track-shipment" className="home-button home-button-red">
-                  Ship with FastShip <ArrowRight size={16} />
+                <Link href="/contact" className="home-button home-button-red">
+                  Plan a shipment
                 </Link>
-                <Link href="/services" className="home-text-link">
-                  Explore services <ArrowRight size={15} />
+                <Link href="/track-shipment" className="home-text-link">
+                  Track a shipment
                 </Link>
               </div>
             </div>
@@ -92,10 +91,10 @@ export function HomeRedesign() {
                 sizes="(max-width: 900px) 100vw, 58vw"
               />
               <span className="home-visual-badge home-visual-badge-one">
-                <CircleCheckBig size={16} /> Live milestones
+                <CircleCheckBig size={16} /> Verified milestones
               </span>
               <span className="home-visual-badge home-visual-badge-two">
-                <MapPin size={16} /> Nationwide reach
+                <MapPin size={16} /> United States network
               </span>
             </div>
           </div>
@@ -103,7 +102,7 @@ export function HomeRedesign() {
 
         <section className="home-trust">
           <div className="container">
-            <p>Built to support businesses of every size</p>
+            <p>A composed logistics partner for every kind of movement</p>
             <div className="home-trust-row">
               {trustBadges.map(([Icon, label]) => (
                 <span key={label} className="home-trust-badge">
@@ -125,9 +124,9 @@ export function HomeRedesign() {
           />
           <div className="home-track-shade" />
           <div className="container home-track-content">
-            <span>Stay updated</span>
+            <span>Private shipment visibility</span>
             <h2>Track your shipment</h2>
-            <p>Follow every milestone from pickup to final delivery.</p>
+            <p>Follow every verified milestone from collection to final delivery.</p>
             <form action="/track-shipment" method="get" className="home-track-form">
               <label className="sr-only" htmlFor="home-tracking-number">
                 Tracking number
@@ -145,27 +144,27 @@ export function HomeRedesign() {
         <section className="home-products" id="products">
           <div className="container">
             <div className="home-section-heading">
-              <span>What we move</span>
-              <h2><em>FastShip</em> logistics products</h2>
-              <p>Reliable services for personal deliveries, business operations, and international movement.</p>
+              <span>Our portfolio</span>
+              <h2>Logistics, <em>considered.</em></h2>
+              <p>Tailored services for private deliveries, business operations, and carefully coordinated cross-border movement.</p>
             </div>
 
             <div className="home-product-grid">
               <article className="home-product-copy home-product-domestic">
                 <span className="home-product-icon"><Truck size={22} /></span>
-                <h3>Domestic shipping</h3>
+                <h3>United States shipping</h3>
                 <p>
-                  Send documents, parcels, and business inventory nationwide with
-                  service options designed around distance, urgency, and package type.
+                  Move documents, parcels, and business inventory across the country with
+                  service options shaped around distance, timing, and handling requirements.
                 </p>
-                <Link href="/services">See delivery options <ArrowRight size={15} /></Link>
+                <Link href="/services">View delivery services</Link>
               </article>
 
               <article className="home-product-card home-product-lastmile">
                 <div>
-                  <span>Doorstep service</span>
-                  <h3>Last-mile delivery</h3>
-                  <p>Reliable final handoffs with visible status updates at every step.</p>
+                  <span>Concierge handoff</span>
+                  <h3>White-glove delivery</h3>
+                  <p>Thoughtful final-mile handling with visible status updates at every step.</p>
                 </div>
                 <div className="home-product-photo">
                   <Image
@@ -180,17 +179,17 @@ export function HomeRedesign() {
               <article className="home-product-card home-product-express">
                 <span className="home-product-icon"><Zap size={22} /></span>
                 <div>
-                  <span>Priority movement</span>
-                  <h3>FastShip Express</h3>
-                  <p>Quicker handling for time-sensitive parcels and documents.</p>
+                  <span>Time-critical movement</span>
+                  <h3>Priority Express</h3>
+                  <p>Elevated handling for urgent parcels, documents, and executive consignments.</p>
                 </div>
               </article>
 
               <article className="home-product-card home-product-worldwide">
-                <span>Beyond borders</span>
-                <h3>Export to global destinations</h3>
+                <span>Coast to coast</span>
+                <h3>National route coordination</h3>
                 <p>
-                  Route international parcels through a coordinated forwarding process
+                  Coordinate long-distance United States shipments through a structured process
                   with documented milestones and destination support.
                 </p>
                 <div className="home-globe" aria-hidden="true">
@@ -200,13 +199,13 @@ export function HomeRedesign() {
 
               <article className="home-product-copy home-product-import">
                 <span className="home-product-icon"><Plane size={22} /></span>
-                <h3>International imports</h3>
+                <h3>Cross-border logistics</h3>
                 <p>
-                  Coordinate inbound packages and commercial items with a clear path
-                  from international origin to local delivery.
+                  Coordinate inbound and outbound packages with a clear path between
+                  international gateways and final United States delivery.
                 </p>
                 <Link href="/contact" className="home-button home-button-red">
-                  Talk to our team
+                  Request a consultation
                 </Link>
               </article>
             </div>
@@ -216,8 +215,8 @@ export function HomeRedesign() {
         <section className="home-audiences">
           <div className="container">
             <div className="home-dark-heading">
-              <span>Built for business</span>
-              <h2>Businesses that thrive with <em>FastShip</em></h2>
+              <span>Designed for discernment</span>
+              <h2>Service that moves at the level of <em>your business.</em></h2>
             </div>
             <div className="home-audience-grid">
               {audiences.map(({ icon: Icon, title, copy }) => (
@@ -235,9 +234,9 @@ export function HomeRedesign() {
           <div className="container home-app-grid">
             <article className="home-app-promo">
               <div>
-                <span>Delivery in your pocket</span>
-                <h2>Manage FastShip on the go</h2>
-                <p>Track shipments, review milestones, and keep delivery details close wherever work takes you.</p>
+                <span>Your logistics control room</span>
+                <h2>Clarity, wherever business moves.</h2>
+                <p>Track shipments, review verified milestones, and keep delivery intelligence close wherever work takes you.</p>
                 <Link href="/track-shipment" className="home-store-button">
                   <Smartphone size={18} /> Open tracking
                 </Link>
@@ -254,10 +253,10 @@ export function HomeRedesign() {
             </article>
 
             <div className="home-metric-grid">
-              <article><Globe2 /><strong>Nationwide</strong><span>Coverage planning</span></article>
-              <article><ShieldCheck /><strong>Protected</strong><span>Customer lookups</span></article>
-              <article><PackageCheck /><strong>Visible</strong><span>Delivery milestones</span></article>
-              <article><HeartHandshake /><strong>Supported</strong><span>Business operations</span></article>
+              <article><Globe2 /><strong>United States</strong><span>Primary service region</span></article>
+              <article><ShieldCheck /><strong>Private</strong><span>Protected customer lookups</span></article>
+              <article><PackageCheck /><strong>Accountable</strong><span>Verified delivery milestones</span></article>
+              <article><HeartHandshake /><strong>Considered</strong><span>Business-first service</span></article>
             </div>
           </div>
         </section>
@@ -265,8 +264,8 @@ export function HomeRedesign() {
         <section className="home-promise">
           <div className="container home-promise-grid">
             <div>
-              <span>Our service promise</span>
-              <h2>A delivery experience built around <em>clarity</em></h2>
+              <span>The FastShip standard</span>
+              <h2>A delivery experience built around <em>quiet confidence.</em></h2>
               <p>
                 Every FastShip journey is designed to answer the questions that matter:
                 where the parcel is, what happened next, and when to expect delivery.
@@ -274,8 +273,8 @@ export function HomeRedesign() {
             </div>
             <blockquote>
               <Quote size={34} />
-              <p>Clear updates, accountable handling, and a dependable final handoff—without the logistics guesswork.</p>
-              <footer>What FastShip is designed to deliver</footer>
+              <p>Measured communication, accountable handling, and a dependable final handoff—without the logistics guesswork.</p>
+              <footer>The standard behind every FastShip movement</footer>
             </blockquote>
             <div className="home-promise-art"><PackageCheck /></div>
           </div>
@@ -291,7 +290,6 @@ export function HomeRedesign() {
               {faqs.map(([question, answer], index) => (
                 <details key={question} open={index === 0}>
                   <summary>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
                     {question}
                     <i>+</i>
                   </summary>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-  ArrowRight,
   CircleUserRound,
   Mail,
   MapPin,
@@ -13,7 +12,7 @@ export function PublicHeader() {
   return (
     <header className="site-header">
       <div className="announcement-bar">
-        <span>Fast, accountable delivery for people and growing businesses</span>
+        <span>Private and commercial logistics across the United States</span>
       </div>
       <nav className="container">
         <Brand />
@@ -24,7 +23,7 @@ export function PublicHeader() {
           <Link href="/#faq">Resources</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/track-shipment" className="site-quick-link">
-            Quick links <ArrowRight size={13} />
+            Track
           </Link>
           <Link href="/track-shipment" className="btn btn-primary">
             Track shipment
@@ -50,20 +49,22 @@ export function PublicHeader() {
 }
 
 export function PublicFooter() {
+  const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "support@fastship.example";
+  const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? "+1 (800) 327-8744";
   return (
     <footer className="footer">
       <div className="container footer-grid">
         <div className="footer-intro">
           <Brand />
-          <p>Reliable shipping and logistics solutions you can count on.</p>
+          <p>Considered shipping and logistics for discerning clients across the United States.</p>
           <div className="footer-socials">
             <span aria-label="Instagram">ig</span>
             <span aria-label="LinkedIn">in</span>
           </div>
           <ul className="footer-contact-list">
-            <li><MapPin size={15} /> Lagos</li>
-            <li><Phone size={15} /> +234 800 3278 7447</li>
-            <li><Mail size={15} /> support@fastship.example</li>
+            <li><MapPin size={15} /> New York, NY, United States</li>
+            <li><Phone size={15} /> <a href={`tel:${supportPhone.replace(/[^+\d]/g, "")}`}>{supportPhone}</a></li>
+            <li><Mail size={15} /> <a href={`mailto:${supportEmail}`}>{supportEmail}</a></li>
           </ul>
         </div>
         <div>
